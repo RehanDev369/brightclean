@@ -1,0 +1,1852 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BrightClean USA luxury cleaning website demonstration.">
+<title>BrightClean USA | Luxury Cleaning Services</title>
+
+<style>
+
+/* ===== BRAND SETTINGS ===== */
+
+:root {
+    --green: #063D2E;
+    --dark: #03291F;
+    --gold: #C9A45C;
+    --ivory: #FAF8F2;
+    --white: #FFFFFF;
+    --text: #172822;
+    --muted: #59665F;
+    --border: #E5E1D7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.2;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    margin: 12px 0 16px;
+    color: var(--green);
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #866522;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 14px 25px;
+    border: 2px solid var(--gold);
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    transition: 0.25s;
+}
+
+.btn:hover {
+    background: #E1BF7C;
+    border-color: #E1BF7C;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--gold);
+}
+
+.btn-outline:hover {
+    color: var(--dark);
+}
+
+:focus-visible {
+    outline: 3px solid #B88B38;
+    outline-offset: 4px;
+}
+
+/* ===== TOP BAR ===== */
+
+.top-bar {
+    background: var(--dark);
+    color: var(--gold);
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 8px 15px;
+}
+
+/* ===== NAVIGATION ===== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--green);
+    color: white;
+    box-shadow: 0 4px 20px #00000012;
+}
+
+.navbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 22px;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-links .btn:hover {
+    color: var(--dark);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 28px;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+    background: var(--green);
+    color: white;
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5.5vw, 76px);
+    font-weight: normal;
+    letter-spacing: -2px;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero p {
+    color: #D2E0D9;
+    font-size: 18px;
+    margin-bottom: 30px;
+    max-width: 530px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-image {
+    position: relative;
+    padding: 12px;
+    border: 1px solid var(--gold);
+    border-radius: 180px 180px 12px 12px;
+}
+
+.hero-image img {
+    height: 500px;
+    border-radius: 170px 170px 8px 8px;
+    background: #D7D8CB;
+}
+
+.hero-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+    padding: 20px;
+    background: var(--ivory);
+    color: var(--green);
+    border-left: 4px solid var(--gold);
+}
+
+.hero-caption strong {
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+.hero-caption small {
+    display: block;
+    color: var(--muted);
+}
+
+/* ===== TRUST STRIP ===== */
+
+.trust-strip {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 22px 0;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ===== SERVICES ===== */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px #063D2E12;
+}
+
+.service-card img {
+    height: 240px;
+    background: #E5E1D7;
+}
+
+.service-content {
+    padding: 28px;
+}
+
+.service-content h3 {
+    font-size: 25px;
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.service-content p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.service-link {
+    color: var(--green);
+    font-weight: bold;
+    border-bottom: 1px solid var(--gold);
+}
+
+/* ===== ABOUT ===== */
+
+.about {
+    background: white;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about img {
+    height: 460px;
+    border-radius: 8px;
+    background: var(--ivory);
+}
+
+.about h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    color: var(--green);
+    margin: 15px 0 20px;
+}
+
+.about p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.check-list {
+    list-style: none;
+    margin-bottom: 28px;
+}
+
+.check-list li {
+    margin: 12px 0;
+}
+
+.check-list li::before {
+    content: "✓";
+    color: #866522;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+/* ===== FEATURES ===== */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.feature-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--green);
+    font-size: 30px;
+    margin: 0 auto 20px;
+}
+
+.feature h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ===== PRICING ===== */
+
+.pricing {
+    background: var(--green);
+    color: white;
+}
+
+.pricing .section-heading h2 {
+    color: white;
+}
+
+.pricing .section-heading p {
+    color: #D2E0D9;
+}
+
+.pricing .eyebrow {
+    color: var(--gold);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    align-items: stretch;
+}
+
+.price-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--ivory);
+    color: var(--green);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 35px 28px;
+    position: relative;
+}
+
+.price-card.featured {
+    border-color: var(--gold);
+    box-shadow: 0 0 30px #C9A45C30;
+}
+
+.package-label {
+    color: var(--dark);
+    background: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 3px;
+    margin-bottom: 15px;
+}
+
+.price-card h3 {
+    font-size: 30px;
+}
+
+.price {
+    font-family: Georgia, serif;
+    font-size: 54px;
+    line-height: 1.2;
+    margin-top: 20px;
+}
+
+.price-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.price-card ul {
+    list-style: none;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    margin-bottom: 25px;
+    flex: 1;
+}
+
+.price-card li {
+    padding: 8px 0;
+    font-size: 15px;
+}
+
+.price-card li::before {
+    content: "✓";
+    color: #866522;
+    margin-right: 10px;
+}
+
+.price-card .btn {
+    width: 100%;
+}
+
+.pricing-disclaimer {
+    text-align: center;
+    font-size: 13px;
+    color: #D2E0D9;
+    margin-top: 25px;
+}
+
+/* ===== TESTIMONIALS ===== */
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.review {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.stars {
+    color: #866522;
+    letter-spacing: 4px;
+    font-size: 20px;
+}
+
+.review p {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    margin: 20px 0;
+}
+
+.review small {
+    color: var(--muted);
+}
+
+/* ===== BOOKING FORM ===== */
+
+.booking {
+    background: #EAEFE9;
+}
+
+.booking-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.booking-info h2 {
+    font-size: clamp(34px, 4vw, 52px);
+    color: var(--green);
+    margin: 15px 0 20px;
+}
+
+.booking-info p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.booking-form {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 15px 40px #063D2E08;
+}
+
+.booking-form h3 {
+    font-size: 29px;
+    color: var(--green);
+    margin-bottom: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+    min-width: 0;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #CFD8D1;
+    background: #FAFCFA;
+    color: var(--text);
+    border-radius: 5px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--gold);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.booking-form .btn {
+    width: 100%;
+}
+
+.form-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+#formMessage {
+    display: none;
+    background: #E5F4E9;
+    color: var(--green);
+    padding: 16px;
+    margin-top: 20px;
+    border-left: 4px solid var(--green);
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+
+/* ===== WHATSAPP BUTTON ===== */
+
+.whatsapp-button {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1100;
+    background: #128C4A;
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 5px 20px #00000030;
+    transition: 0.25s;
+}
+
+.whatsapp-button:hover {
+    transform: scale(1.08);
+}
+
+.whatsapp-button svg {
+    width: 30px;
+    height: 30px;
+    fill: white;
+}
+
+.whatsapp-popup {
+    position: fixed;
+    right: 24px;
+    bottom: 100px;
+    width: 310px;
+    max-width: calc(100vw - 48px);
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 40px #00000025;
+    z-index: 1100;
+    overflow: hidden;
+}
+
+.whatsapp-popup[hidden] {
+    display: none;
+}
+
+.popup-header {
+    background: var(--green);
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.popup-close {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 24px;
+}
+
+.popup-content {
+    padding: 20px;
+}
+
+.popup-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 55px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 35px;
+}
+
+footer h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+footer p, footer li {
+    color: #C1D1C7;
+    font-size: 14px;
+}
+
+footer ul {
+    list-style: none;
+}
+
+footer li {
+    margin: 8px 0;
+}
+
+footer a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    border-top: 1px solid #FFFFFF20;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #C1D1C7;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 1000px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--green);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 25px;
+        box-shadow: 0 10px 25px #00000020;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+    }
+
+    .hero-grid,
+    .about-grid,
+    .booking-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-image img {
+        height: 420px;
+    }
+
+    .services-grid,
+    .features-grid,
+    .review-grid,
+    .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: auto;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .hero {
+        padding: 45px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero-image img {
+        height: 340px;
+    }
+
+    .about img {
+        height: 300px;
+    }
+
+    .services-grid,
+    .review-grid,
+    .form-row,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+        gap: 12px;
+    }
+
+    .feature {
+        padding: 20px 12px;
+    }
+
+    .feature h3 {
+        font-size: 18px;
+    }
+
+    .booking-form {
+        padding: 22px;
+    }
+
+    .trust-grid {
+        font-size: 12px;
+    }
+
+    .whatsapp-button {
+        right: 16px;
+        bottom: 16px;
+        width: 55px;
+        height: 55px;
+    }
+
+    .whatsapp-popup {
+        right: 16px;
+        bottom: 85px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<div class="top-bar">
+    HOUSTON, TEXAS · LUXURY CLEANING WEBSITE DEMO
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+    <nav class="container navbar">
+
+        <a href="#home" class="logo">
+            ✦ Bright<span>Clean</span>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation"
+                aria-controls="navLinks"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li>
+                <a href="#booking" class="btn">
+                    Book Now
+                </a>
+            </li>
+        </ul>
+
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="container hero-grid">
+
+        <div>
+            <span class="eyebrow">
+                Exceptional Cleaning. Elevated Living.
+            </span>
+
+            <h1>
+                A Spotless Home.
+                <span>A Beautiful Life.</span>
+            </h1>
+
+            <p>
+                Experience an elevated approach to home
+                and office cleaning, designed around
+                comfort, elegance and attention to detail.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#booking" class="btn">
+                    Get a Free Quote
+                </a>
+
+                <a href="#pricing" class="btn btn-outline">
+                    Explore Packages
+                </a>
+
+            </div>
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.pexels.com/photos/4239091/pexels-photo-4239091.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Professional cleaning service">
+
+            <div class="hero-caption">
+                <strong>Luxury in Every Detail</strong>
+                <small>Beautiful spaces begin here.</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TRUST STRIP -->
+
+<div class="trust-strip">
+    <div class="container trust-grid">
+        <div>✦ Premium Service</div>
+        <div>✦ Flexible Scheduling</div>
+        <div>✦ Attention to Detail</div>
+        <div>✦ Customer Focused</div>
+    </div>
+</div>
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">Our Expertise</span>
+            <h2>Exceptional Cleaning Services</h2>
+            <p>
+                Thoughtfully designed cleaning solutions
+                for every type of space.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <article class="service-card">
+
+                <img
+                    src="https://images.pexels.com/photos/4108715/pexels-photo-4108715.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="Residential cleaning"
+                    loading="lazy">
+
+                <div class="service-content">
+                    <h3>Residential Cleaning</h3>
+                    <p>
+                        A fresh, welcoming home with
+                        cleaning tailored to your lifestyle.
+                    </p>
+                    <a href="#booking"
+                       class="service-link"
+                       data-service="Residential Cleaning">
+                        Request a Quote →
+                    </a>
+                </div>
+
+            </article>
+
+            <article class="service-card">
+
+                <img
+                    src="https://images.pexels.com/photos/1170412/pexels-photo-1170412.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="Modern office interior"
+                    loading="lazy">
+
+                <div class="service-content">
+                    <h3>Commercial Cleaning</h3>
+                    <p>
+                        Professional spaces that create
+                        a lasting first impression.
+                    </p>
+                    <a href="#booking"
+                       class="service-link"
+                       data-service="Commercial Cleaning">
+                        Request a Quote →
+                    </a>
+                </div>
+
+            </article>
+
+            <article class="service-card">
+
+                <img
+                    src="https://images.pexels.com/photos/4239146/pexels-photo-4239146.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="Detailed deep cleaning"
+                    loading="lazy">
+
+                <div class="service-content">
+                    <h3>Deep Cleaning</h3>
+                    <p>
+                        Exceptional attention to spaces
+                        that deserve extra care.
+                    </p>
+                    <a href="#booking"
+                       class="service-link"
+                       data-service="Deep Cleaning">
+                        Request a Quote →
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT US -->
+
+<section class="section about" id="about">
+
+    <div class="container about-grid">
+
+        <img
+            src="https://images.pexels.com/photos/4239037/pexels-photo-4239037.jpeg?auto=compress&cs=tinysrgb&w=1000"
+            alt="Cleaning professional at work"
+            loading="lazy">
+
+        <div>
+
+            <span class="eyebrow">The BrightClean Story</span>
+
+            <h2>More Than Cleaning. A Higher Standard.</h2>
+
+            <p>
+                BrightClean USA is a fictional luxury
+                cleaning business concept designed
+                to demonstrate a premium customer
+                experience.
+            </p>
+
+            <p>
+                Our website concept combines elegant
+                presentation, simple booking and
+                thoughtful cleaning service options.
+            </p>
+
+            <ul class="check-list">
+                <li>Personalized cleaning options</li>
+                <li>Convenient appointment requests</li>
+                <li>Attention to every detail</li>
+                <li>Clear customer communication</li>
+            </ul>
+
+            <a href="#booking" class="btn">
+                Discover the Difference
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">Our Difference</span>
+            <h2>Designed Around Your Comfort</h2>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature">
+                <div class="feature-icon">✦</div>
+                <h3>Premium Quality</h3>
+                <p>Thoughtful attention to the details that matter.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">♧</div>
+                <h3>Product Options</h3>
+                <p>Discuss cleaning products that suit your needs.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">◷</div>
+                <h3>Flexible Timing</h3>
+                <p>Request appointments around your schedule.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">♡</div>
+                <h3>Personal Care</h3>
+                <p>A customer-focused cleaning experience.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRICING SECTION -->
+
+<section class="section pricing" id="pricing">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">Our Cleaning Packages</span>
+
+            <h2>Luxury for Every Lifestyle</h2>
+
+            <p>
+                Choose a sample package that suits
+                your cleaning requirements.
+            </p>
+
+        </div>
+
+        <div class="pricing-grid">
+
+            <article class="price-card">
+
+                <h3>Essential</h3>
+
+                <div class="price">$99</div>
+                <p class="price-note">Starting price / visit</p>
+
+                <ul>
+                    <li>Standard home cleaning</li>
+                    <li>Dusting and vacuuming</li>
+                    <li>Bathroom cleaning</li>
+                    <li>Floor cleaning</li>
+                </ul>
+
+                <a href="#booking"
+                   class="btn"
+                   data-package="Essential"
+                   data-service="Residential Cleaning">
+                    Choose Essential
+                </a>
+
+            </article>
+
+            <article class="price-card featured">
+
+                <span class="package-label">
+                    Featured Package
+                </span>
+
+                <h3>Premium</h3>
+
+                <div class="price">$179</div>
+                <p class="price-note">Starting price / visit</p>
+
+                <ul>
+                    <li>Everything in Essential</li>
+                    <li>Detailed kitchen cleaning</li>
+                    <li>Detailed surface cleaning</li>
+                    <li>Extra bathroom attention</li>
+                </ul>
+
+                <a href="#booking"
+                   class="btn"
+                   data-package="Premium"
+                   data-service="Residential Cleaning">
+                    Choose Premium
+                </a>
+
+            </article>
+
+            <article class="price-card">
+
+                <h3>Elite</h3>
+
+                <div class="price">$299</div>
+                <p class="price-note">Starting price / visit</p>
+
+                <ul>
+                    <li>Everything in Premium</li>
+                    <li>Complete deep cleaning</li>
+                    <li>Detailed scrubbing</li>
+                    <li>Customized cleaning plan</li>
+                </ul>
+
+                <a href="#booking"
+                   class="btn"
+                   data-package="Elite"
+                   data-service="Deep Cleaning">
+                    Choose Elite
+                </a>
+
+            </article>
+
+        </div>
+
+        <p class="pricing-disclaimer">
+            All prices are fictional USD starting prices
+            for portfolio demonstration only.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="section" id="reviews">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">Sample Testimonials</span>
+
+            <h2>Exceptional Experiences</h2>
+
+            <p>
+                Fictional reviews demonstrating
+                the website's testimonial layout.
+            </p>
+
+        </div>
+
+        <div class="review-grid">
+
+            <article class="review">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "My home feels absolutely beautiful,
+                    fresh and welcoming."
+                </p>
+                <strong>Sarah M.</strong><br>
+                <small>Fictional customer</small>
+            </article>
+
+            <article class="review">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "A wonderful experience with
+                    a simple appointment process."
+                </p>
+                <strong>James R.</strong><br>
+                <small>Fictional customer</small>
+            </article>
+
+            <article class="review">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "The attention to detail
+                    makes all the difference."
+                </p>
+                <strong>Emily W.</strong><br>
+                <small>Fictional customer</small>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- APPOINTMENT BOOKING -->
+
+<section class="section booking" id="booking">
+
+    <div class="container booking-grid">
+
+        <div class="booking-info">
+
+            <span class="eyebrow">Your Experience Starts Here</span>
+
+            <h2>Let Us Make Your Space Shine.</h2>
+
+            <p>
+                Choose your preferred cleaning service,
+                package, date and time using our
+                demonstration appointment form.
+            </p>
+
+            <ul class="check-list">
+                <li>Simple appointment requests</li>
+                <li>Multiple service packages</li>
+                <li>Houston time zone</li>
+                <li>No payment required</li>
+            </ul>
+
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+
+            <h3>Request an Appointment</h3>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text"
+                           id="name"
+                           placeholder="John Smith"
+                           autocomplete="name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email"
+                           id="email"
+                           placeholder="john@example.com"
+                           autocomplete="email"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel"
+                           id="phone"
+                           placeholder="(202) 555-0142"
+                           autocomplete="tel"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Cleaning Service</label>
+                    <select id="service" required>
+                        <option value="">Choose service</option>
+                        <option>Residential Cleaning</option>
+                        <option>Commercial Cleaning</option>
+                        <option>Deep Cleaning</option>
+                        <option>Other Cleaning</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="package">Cleaning Package</label>
+                <select id="package">
+                    <option value="">Custom Quote</option>
+                    <option>Essential</option>
+                    <option>Premium</option>
+                    <option>Elite</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="date">Preferred Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Preferred Time (Houston)</label>
+                    <select id="time" required>
+                        <option value="">Choose time</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="14:00">02:00 PM</option>
+                        <option value="16:00">04:00 PM</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional Instructions</label>
+                <textarea
+                    id="message"
+                    placeholder="Tell us about your cleaning requirements..."></textarea>
+            </div>
+
+            <button type="submit" class="btn">
+                Request My Appointment
+            </button>
+
+            <p class="form-note">
+                Demonstration only. Use fictional details.
+                Appointment availability is not checked.
+                No information is sent or stored.
+            </p>
+
+            <div id="formMessage"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>✦ BrightClean USA</h3>
+                <p>
+                    Luxury cleaning website concept
+                    for a fictional Houston business.
+                    Created for educational and
+                    portfolio demonstration purposes.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#booking">Book Now</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Services</h3>
+                <ul>
+                    <li>Residential Cleaning</li>
+                    <li>Commercial Cleaning</li>
+                    <li>Deep Cleaning</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © <span id="year"></span> BrightClean USA.
+            Luxury portfolio demonstration.
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+
+<button class="whatsapp-button"
+        id="whatsappButton"
+        aria-label="Open WhatsApp contact demo"
+        aria-controls="whatsappPopup"
+        aria-expanded="false">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.5 14.6l-.4-.2-2.3.6.6-2.3-.2-.4A8 8 0 0 1 12 4zm-3 3.5c-.4 0-.7.1-1 .5-.3.4-.7 1-.7 2 0 1.1.8 2.2.9 2.3.1.2 1.6 2.6 4 3.5 2 .8 2.5.6 3 .5.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.2-.4-.3-.8-.5l-1.6-.8c-.3-.1-.5-.2-.7.2l-.8 1c-.2.2-.4.2-.7.1-1.3-.6-2.3-1.5-3-2.7-.2-.3 0-.5.2-.7l.5-.6c.1-.2.2-.4.1-.7l-.8-1.9c-.1-.3-.3-.3-.5-.3z"/>
+    </svg>
+
+</button>
+
+<!-- WHATSAPP DEMO POPUP -->
+
+<div class="whatsapp-popup"
+     id="whatsappPopup"
+     role="region"
+     aria-label="WhatsApp contact demonstration"
+     hidden>
+
+    <div class="popup-header">
+
+        <strong>BrightClean Support</strong>
+
+        <button class="popup-close"
+                id="closePopup"
+                aria-label="Close contact panel">
+            ×
+        </button>
+
+    </div>
+
+    <div class="popup-content">
+
+        <p>
+            Hello! How can we help you with
+            your cleaning requirements?
+        </p>
+
+        <p>
+            WhatsApp demo mode: a verified business
+            phone number is required before live
+            messaging can be enabled.
+        </p>
+
+        <a href="#booking"
+           class="btn"
+           id="popupBooking">
+            Request Appointment
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ===== MOBILE MENU ===== */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+    navLinks.classList.remove("active");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+}
+
+menuToggle.addEventListener("click", function () {
+
+    const open = navLinks.classList.toggle("active");
+
+    menuToggle.textContent = open ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", String(open));
+
+    menuToggle.setAttribute(
+        "aria-label",
+        open ? "Close navigation" : "Open navigation"
+    );
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+/* ===== AUTO SERVICE AND PACKAGE SELECTION ===== */
+
+const serviceInput = document.getElementById("service");
+const packageInput = document.getElementById("package");
+
+document.querySelectorAll("[data-service]").forEach(link => {
+
+    link.addEventListener("click", function () {
+
+        serviceInput.value = link.dataset.service;
+
+        packageInput.value = link.dataset.package || "";
+
+    });
+
+});
+
+/* ===== HOUSTON DATE AND TIME ===== */
+
+const dateInput = document.getElementById("date");
+const timeInput = document.getElementById("time");
+
+function getHoustonDateTime() {
+
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Chicago",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+    }).formatToParts(new Date());
+
+    const values = {};
+
+    parts.forEach(part => {
+        values[part.type] = part.value;
+    });
+
+    return {
+        date: values.year + "-" +
+              values.month + "-" +
+              values.day,
+
+        time: values.hour + ":" + values.minute
+    };
+
+}
+
+dateInput.min = getHoustonDateTime().date;
+
+/* ===== BOOKING FORM VALIDATION ===== */
+
+const bookingForm = document.getElementById("bookingForm");
+const formMessage = document.getElementById("formMessage");
+const phoneInput = document.getElementById("phone");
+const nameInput = document.getElementById("name");
+
+bookingForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const name = nameInput.value.trim();
+    const phoneDigits = phoneInput.value.replace(/\D/g, "");
+
+    const selectedDate = dateInput.value;
+    const selectedTime = timeInput.value;
+    const now = getHoustonDateTime();
+
+    dateInput.min = now.date;
+
+    if (!name) {
+
+        nameInput.setCustomValidity(
+            "Please enter your name."
+        );
+
+        nameInput.reportValidity();
+        return;
+
+    }
+
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+
+        phoneInput.setCustomValidity(
+            "Please enter a valid phone number."
+        );
+
+        phoneInput.reportValidity();
+        return;
+
+    }
+
+    if (selectedDate < now.date) {
+
+        dateInput.setCustomValidity(
+            "Please select today or a future date."
+        );
+
+        dateInput.reportValidity();
+        return;
+
+    }
+
+    if (selectedDate === now.date &&
+        selectedTime <= now.time) {
+
+        timeInput.setCustomValidity(
+            "Please select a future appointment time."
+        );
+
+        timeInput.reportValidity();
+        return;
+
+    }
+
+    const service = serviceInput.value;
+    const chosenPackage = packageInput.value || "Custom Quote";
+
+    const readableTime =
+        timeInput.options[timeInput.selectedIndex].text;
+
+    formMessage.textContent =
+        "Thank you, " + name + "! " +
+        "Your demo request was validated successfully. " +
+        "Service: " + service + ". " +
+        "Package: " + chosenPackage + ". " +
+        "Preferred date: " + selectedDate + ". " +
+        "Preferred time: " + readableTime + " Houston time. " +
+        "No real appointment has been booked.";
+
+    formMessage.style.display = "block";
+
+    bookingForm.reset();
+
+    dateInput.min = getHoustonDateTime().date;
+
+});
+
+[nameInput, phoneInput, dateInput, timeInput].forEach(field => {
+
+    field.addEventListener("input", function () {
+
+        this.setCustomValidity("");
+
+        if (this === dateInput) {
+            timeInput.setCustomValidity("");
+        }
+
+    });
+
+    field.addEventListener("change", function () {
+
+        this.setCustomValidity("");
+
+        if (this === dateInput) {
+            timeInput.setCustomValidity("");
+        }
+
+    });
+
+});
+
+/* ===== WHATSAPP DEMO ===== */
+
+const whatsappButton = document.getElementById("whatsappButton");
+const whatsappPopup = document.getElementById("whatsappPopup");
+const closePopup = document.getElementById("closePopup");
+
+function closeWhatsApp(restoreFocus = false) {
+
+    whatsappPopup.hidden = true;
+
+    whatsappButton.setAttribute("aria-expanded", "false");
+
+    if (restoreFocus) {
+        whatsappButton.focus();
+    }
+
+}
+
+whatsappButton.addEventListener("click", function () {
+
+    const willOpen = whatsappPopup.hidden;
+
+    whatsappPopup.hidden = !willOpen;
+
+    whatsappButton.setAttribute(
+        "aria-expanded",
+        String(willOpen)
+    );
+
+});
+
+closePopup.addEventListener("click", function () {
+    closeWhatsApp(true);
+});
+
+document.getElementById("popupBooking")
+    .addEventListener("click", function () {
+        closeWhatsApp();
+    });
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+
+        closeMenu();
+
+        if (!whatsappPopup.hidden) {
+            closeWhatsApp(true);
+        }
+
+    }
+
+});
+
+/* ===== AUTOMATIC COPYRIGHT YEAR ===== */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
